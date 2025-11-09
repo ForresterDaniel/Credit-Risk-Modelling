@@ -1,0 +1,26 @@
+# Default configuration for training a credit risk model using logistic regression + WoE
+seed: 42
+target: defaulted  # change to your target column name
+positive_label: 1
+
+features:
+  include: []  # if empty, will use all non-target columns
+  exclude: []
+
+split:
+  test_size: 0.25
+  stratify: true
+
+model:
+  type: logistic_regression
+  class_weight: balanced
+  C: 1.0
+  max_iter: 200
+
+woe:
+  min_bin_size: 0.05   # minimum proportion per bin
+  max_bins: 5
+  monotonic: true      # enforce monotonic WoE by greedy merging
+
+calibration:
+  method: isotonic      # one of: none, isotonic, sigmoid
